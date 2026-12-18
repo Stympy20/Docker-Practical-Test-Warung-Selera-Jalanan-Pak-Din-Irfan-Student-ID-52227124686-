@@ -1,0 +1,150 @@
+  -v "${PWD}/mosquitto:/mosquitto/config" ``
+  --entrypoint sh eclipse-mosquitto:2 ``
+  -c "chown 1883:1883 /mosquitto/config/passwd && chmod 0700 /mosquitto/config/passwd"
+docker restart broker
+docker logs --tail 20 broker
+docker logs --tail 20 delivery-sim
+docker rm -f fridge-sim
+docker run -d --name fridge-sim --network stall-net ``
+  -e MQTT_HOST=broker ``
+  -e MQTT_PORT=1883 ``
+  -e MQTT_USER=stalluser ``
+  -e MQTT_PASS="MQTT2026!" ``
+  -e TOPIC_PREFIX=stall/52227124686 ``
+  irfan2003/stall-fridgesim:1.0.0
+docker logs --tail 20 fridge-sim
+docker run -d --name stall-web-test --network stall-net -p 8080:8080 ``
+  -e DB_PATH=/data/orders.db ``
+  -v orders-data:/data ``
+  -e MQTT_HOST=broker ``
+  -e MQTT_PORT=1883 ``
+  -e MQTT_USER=stalluser ``
+  -e MQTT_PASS="MQTT2026!" ``
+  -e TOPIC_PREFIX=stall/52227124686 ``
+  irfan2003/stall-web:1.2.0
+docker ps
+docker logs --tail 30 stall-web-test
+docker logs -f delivery-sim
+Get-Content .\web\templates\index.html
+docker build -t stall-web:1.2.1 ./web
+docker tag stall-web:1.2.1 irfan2003/stall-web:1.2.1
+docker push irfan2003/stall-web:1.2.1
+docker rm -f stall-web-test
+docker run -d --name stall-web-test --network stall-net -p 8080:8080 ``
+  -e DB_PATH=/data/orders.db ``
+  -v orders-data:/data ``
+  -e MQTT_HOST=broker ``
+  -e MQTT_PORT=1883 ``
+  -e MQTT_USER=stalluser ``
+  -e MQTT_PASS="MQTT2026!" ``
+  -e TOPIC_PREFIX=stall/52227124686 ``
+  irfan2003/stall-web:1.2.1
+docker ps
+docker logs --tail 20 stall-web-test
+docker tag stall-web:1.2.1 irfan2003/stall-web:1.2.1
+docker push irfan2003/stall-web:1.2.1
+docker compose up -d
+Get-ChildItem -Force
+docker compose config
+docker volume ls
+docker compose config
+docker network ls
+docker compose config
+docker compose ps
+docker compose ps -a
+docker compose up -d
+docker compose ps
+docker compose config
+docker rm -f broker broker2 fridge-sim fridge-sim-2 delivery-sim stall-web-test
+docker network rm stall-net
+docker compose up -d
+docker compose logs --tail 40 broker
+docker inspect broker --format='{{json .State.Health}}'
+docker compose ps -a
+docker compose config
+docker compose up -d --force-recreate
+docker compose ps
+docker compose logs --tail 40 broker
+docker inspect broker --format='{{json .State.Health}}'
+docker compose logs -f delivery-sim
+Get-Content .\web\app.py
+docker build -t stall-web:1.2.2 ./web
+docker tag stall-web:1.2.2 irfan2003/stall-web:1.2.2
+docker push irfan2003/stall-web:1.2.2
+docker compose config
+docker compose up -d --force-recreate web
+docker compose ps
+docker compose logs --tail 40 web
+docker run --rm -it --network stall-net eclipse-mosquitto:2 mosquitto_sub -h broker -p 1883 -u stalluser -P "MQTT2026!" -t "stall/52227124686/orders/+/status" -v
+docker compose down
+docker compose up -d
+docker compose logs --tail 20 web fridge-sim
+.\cloudflared.exe tunnel --url http://localhost:8080
+Get-ChildItem "$env:USERPROFILE\Downloads" -Filter "*cloudflared*"
+Move-Item "$env:USERPROFILE\Downloads\cloudflared-windows-amd64.exe" ".\cloudflared.exe"
+Get-Item .\cloudflared.exe
+.\cloudflared.exe tunnel --url http://localhost:8080
+docker compose ps
+docker compose down
+Get-ChildItem -Force
+Get-ChildItem .\broken -Recurse -Force
+Get-Content .\broken\docker-compose.yml
+Get-Content .\broken\.env
+docker ps -a
+docker rm -f nostalgic_cohen silly_mayer
+docker network inspect stall-net
+Get-ChildItem "$env:USERPROFILE\Desktop","$env:USERPROFILE\Downloads" -Directory -Recurse -Filter broken -ErrorAction SilentlyContinue
+cd "$env:USERPROFILE\Desktop\stall-starter\submission"
+New-Item -ItemType Directory -Force -Path ".\submission\web"
+New-Item -ItemType Directory -Force -Path ".\submission\fridge-sim"
+New-Item -ItemType Directory -Force -Path ".\submission\delivery-sim"
+New-Item -ItemType Directory -Force -Path ".\submission\mosquitto"
+Copy-Item .\web\Dockerfile .\submission\web\
+Copy-Item .\fridge-sim\Dockerfile .\submission\fridge-sim\
+Copy-Item .\delivery-sim\Dockerfile .\submission\delivery-sim\
+Copy-Item .\mosquitto\mosquitto.conf .\submission\mosquitto\
+Copy-Item .\docker-compose.yml .\submission\
+Copy-Item .\.env.example .\submission\
+Copy-Item .\web\.dockerignore .\submission\web\ -ErrorAction SilentlyContinue
+Copy-Item .\fridge-sim\.dockerignore .\submission\fridge-sim\ -ErrorAction SilentlyContinue
+Copy-Item .\delivery-sim\.dockerignore .\submission\delivery-sim\ -ErrorAction SilentlyContinue
+Get-ChildItem .\submission -Recurse -Force
+@"`
+__pycache__/`
+*.py[cod]`
+.venv/`
+venv/`
+.env`
+.git/`
+*.log`
+"@ | Set-Content .\submission\fridge-sim\.dockerignore
+@"`
+__pycache__/`
+*.py[cod]`
+.venv/`
+venv/`
+.env`
+.git/`
+*.log`
+"@ | Set-Content .\submission\delivery-sim\.dockerignore
+Get-ChildItem .\submission -Recurse -Force
+@"`
+Docker Hub Repositories`
+`
+Web:`
+https://hub.docker.com/r/irfan2003/stall-web`
+`
+Fridge Simulator:`
+https://hub.docker.com/r/irfan2003/stall-fridgesim`
+`
+Delivery Simulator:`
+https://hub.docker.com/r/irfan2003/stall-deliverysim`
+`
+Published Google Site:`
+https://sites.google.com/view/warungselerajalananpakdinirfan/home`
+`
+Last checked:`
+18 December 2026 - [enter actual time checked]`
+"@ | Set-Content .\submission\links.txt
+$historyPath = (Get-PSReadLineOption).HistorySavePath
+Get-Content $historyPath -Tail 150 | Set-Content .\submission\commands.log

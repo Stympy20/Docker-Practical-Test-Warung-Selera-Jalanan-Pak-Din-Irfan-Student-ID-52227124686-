@@ -1,0 +1,16 @@
+Docker Hub Repositories
+
+Web:
+https://hub.docker.com/r/irfan2003/stall-web
+
+Fridge Simulator:
+https://hub.docker.com/r/irfan2003/stall-fridgesim
+
+Delivery Simulator:
+https://hub.docker.com/r/irfan2003/stall-deliverysim
+
+Published Google Site:
+https://sites.google.com/view/warungselerajalananpakdinirfan/home
+
+Last checked:
+18 December 2026 - [enter actual time checked]

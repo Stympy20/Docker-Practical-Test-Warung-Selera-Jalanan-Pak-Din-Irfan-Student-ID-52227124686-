@@ -1,0 +1,90 @@
+
+services:
+  broker:
+    image: eclipse-mosquitto:2
+    container_name: broker
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    env_file:
+      - .env
+    volumes:
+      - ./mosquitto:/mosquitto/config:ro
+      - mosquitto-data:/mosquitto/data
+    networks:
+      - stall-net
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "mosquitto_sub -h 127.0.0.1 -p 1883 -u \"$${MQTT_USER}\" -P \"$${MQTT_PASS}\" -t '$$SYS/broker/version' -C 1 -W 3 >/dev/null 2>&1"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  web:
+    image: irfan2003/stall-web:1.2.2
+    container_name: stall-web
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      DB_PATH: /data/orders.db
+      MQTT_HOST: broker
+      MQTT_PORT: 1883
+    volumes:
+      - orders-data:/data
+    networks:
+      - stall-net
+    depends_on:
+      broker:
+        condition: service_healthy
+
+  fridge-sim:
+    image: irfan2003/stall-fridgesim:1.0.0
+    container_name: fridge-sim
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MQTT_HOST: broker
+      MQTT_PORT: 1883
+      FRIDGE_ID: fridge-01
+      PUBLISH_INTERVAL_S: 5
+      ALERT_THRESHOLD_C: 5.0
+    networks:
+      - stall-net
+    depends_on:
+      broker:
+        condition: service_healthy
+
+  delivery-sim:
+    image: irfan2003/stall-deliverysim:1.0.0
+    container_name: delivery-sim
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MQTT_HOST: broker
+      MQTT_PORT: 1883
+    networks:
+      - stall-net
+    depends_on:
+      broker:
+        condition: service_healthy
+
+volumes:
+  orders-data:
+    external: true
+    name: orders-data
+
+  mosquitto-data:
+    external: true
+    name: mosquitto-data
+
+networks:
+  stall-net:
+    name: stall-net
+    driver: bridge
