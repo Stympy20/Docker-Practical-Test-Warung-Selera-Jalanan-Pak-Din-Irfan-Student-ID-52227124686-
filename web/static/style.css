@@ -1,0 +1,146 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F8F9F8;
+    color: #303936;
+    line-height: 1.6;
+}
+
+header {
+    background: #27332F;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #D5DED8;
+    margin-bottom: 15px;
+}
+
+nav {
+    margin-top: 15px;
+}
+
+nav a {
+    display: inline-block;
+    color: #FFFFFF;
+    text-decoration: none;
+    margin: 5px 12px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #B8CBBE;
+}
+
+main {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 0 15px;
+}
+
+.card {
+    background: #FFFFFF;
+    padding: 28px;
+    margin-bottom: 25px;
+    border: 1px solid #E5EAE6;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(39, 51, 47, 0.05);
+}
+
+.card h2 {
+    color: #27332F;
+    margin-bottom: 20px;
+}
+
+form label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    margin-top: 5px;
+    border: 1px solid #D9E0DB;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #303936;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #9BAD9F;
+    border-color: #6B8275;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.menu-item {
+    background: #F4F7F4;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #E5EAE6;
+}
+
+.menu-item label {
+    margin-top: 0;
+}
+
+button {
+    background: #6B8275;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 22px;
+    margin-top: 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #53695C;
+}
+
+.order {
+    background: #F4F7F4;
+    padding: 16px;
+    margin: 15px 0;
+    border-left: 4px solid #6B8275;
+    border-radius: 6px;
+}
+
+footer {
+    background: #27332F;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    .menu {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+}
