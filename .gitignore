@@ -6,3 +6,4 @@ orders.db
 cloudflared.exe
 mosquitto/passwd
 submission/
+commands.log
